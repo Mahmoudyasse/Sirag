@@ -35,6 +35,12 @@ jobs:
         with:
           node-version: 20
 
+      - name: Prepare Windows icon
+        shell: pwsh
+        run: |
+          $encoded = Get-Content 'desktop/siraj.ico.base64' -Raw
+          [System.IO.File]::WriteAllBytes('desktop/siraj.ico', [Convert]::FromBase64String($encoded.Trim()))
+
       - name: Install dependencies
         working-directory: desktop
         run: npm install
