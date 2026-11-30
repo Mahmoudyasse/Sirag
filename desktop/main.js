@@ -32,7 +32,7 @@ async function createWindow() {
 
 app.whenReady().then(() => {
   protocol.handle('siraj', (request) => {
-    const relativePath = decodeURIComponent(new URL(request.url).pathname).replace(/^\\/+/, '');
+    const relativePath = decodeURIComponent(new URL(request.url).pathname).replace(/^\/+/, '');
     const basePath = path.resolve(__dirname);
     const filePath = path.resolve(basePath, relativePath);
     const relativeCheck = path.relative(basePath, filePath);
