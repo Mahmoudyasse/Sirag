@@ -30,10 +30,12 @@
       "*.png",
       "*.jpg",
       "*.jpeg",
-      "*.svg"
+      "*.svg",
+      "siraj.ico"
     ],
     "win": {
-      "target": ["nsis", "portable"]
+      "target": ["nsis", "portable"],
+      "icon": "siraj.ico"
     },
     "nsis": {
       "oneClick": false,
